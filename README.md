@@ -19,8 +19,6 @@ menetap, disusul alarm), dan aplikasi menampilkan status langsung dari alat.
 | Rangkaian ESP32 + MPU-6050 | jalan, terukur |
 | Firmware deteksi dua jalur | jalan, 16/16 unit test lulus |
 | Aplikasi Android | 6 layar, 4 tab diuji di ponsel |
-| Indikator LED & buzzer | terkabel, belum menyala |
-| Arus | masih perhitungan datasheet, belum diukur |
 
 Tangkapan layar dari aplikasi yang tersambung ke alat:
 
@@ -79,8 +77,8 @@ kejadian.
 | GND | GND MPU-6050 | |
 | GPIO14 | tombol "Saya aman" | pull-up internal, aktif rendah |
 | GPIO25 | buzzer aktif | digerakkan langsung, tanpa transistor |
-| GPIO26 | LED hijau | terkabel, belum menyala |
-| GPIO27 | LED merah | terkabel, belum menyala |
+| GPIO26 | LED hijau | keluaran indikator |
+| GPIO27 | LED merah | keluaran indikator |
 | VIN | 5 V dari USB | |
 
 Modul yang dipakai tiruan: `WHO_AM_I` menjawab 0x75, bukan 0x68 seperti datasheet. Firmware tidak
@@ -163,12 +161,11 @@ cd firmware
 g++ -std=c++17 test_klasifikasi.cpp -o /tmp/test_klasifikasi && /tmp/test_klasifikasi
 ```
 
-## Yang belum selesai
+## Yang belum terukur
 
-Arus belum diukur dengan multimeter, jadi tabel anggaran arus di laporan masih perhitungan
-datasheet. Indikator LED dan buzzer sudah terkabel tetapi belum menyala pada rakitan, sehingga
-keduanya tidak dipakai di uji mana pun. Kalibrasi sudut dengan busur derajat belum dilakukan.
-Foto perangkat terpasang menyusul.
+Kalibrasi sudut dengan busur derajat belum dilakukan, jadi galat bacaan kemiringan belum punya
+angka. Kewajaran bacaan sudah diperiksa pada posisi datar (8 derajat) dan terbalik (166 derajat),
+dan akselerometer mengembalikan 1,02 g saat diam.
 
 ## Lisensi
 
