@@ -1,0 +1,38 @@
+digraph arsitektur {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=15, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.5];
+  node  [fontname="Helvetica", fontsize=13, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#8a939c", margin="0.24,0.18"];
+  edge  [fontname="Helvetica", fontsize=12, color="#55606a"];
+
+  subgraph cluster_p {
+    label="";
+    fontsize=14; color="#1f6feb"; style="rounded,dashed"; bgcolor="#eef4fd";
+    p [label="Lapis 1 · Persepsi\\nMPU6050 · I2C 0x68\\nakselerometer + giroskop\\nTombol GPIO14 (Saya aman)"];
+  }
+
+  subgraph cluster_s {
+    label="";
+    fontsize=14; color="#1a7f37"; style="rounded,dashed"; bgcolor="#eefaf1";
+    s [label="Lapis 3 · Pemrosesan (di dalam ESP32)\\nESP32 DevKit V1\\nklasifikasi empat fase\\nmesin keadaan, riwayat 6 detik"];
+  }
+
+  subgraph cluster_n {
+    label="";
+    fontsize=14; color="#8250df"; style="rounded,dashed"; bgcolor="#f6f1fd";
+    n [label="Lapis 2 · Jaringan\\nWiFi 2,4 GHz\\nstation + access point\\nHTTP JSON port 80"];
+  }
+
+  subgraph cluster_a {
+    label="";
+    fontsize=14; color="#bc4c00"; style="rounded,dashed"; bgcolor="#fdf2ea";
+    a [label="Lapis 4 · Aplikasi\\nAplikasi keluarga\\nstatus, riwayat, tombol Saya aman\\nLED 26/27 · buzzer 25"];
+  }
+
+  note [label="tanpa cloud, tanpa server luar", shape=note, fontsize=11, fillcolor="#fdf6e3", color="#b7791f"];
+
+  p -> s [label="I2C 400 kHz"];
+  s -> n [label="WiFi"];
+  n -> a [label="JSON"];
+  a -> n [label="POST /api/ack", style=dashed, constraint=false];
+  a -> note [style=dotted, arrowhead=none];
+}
