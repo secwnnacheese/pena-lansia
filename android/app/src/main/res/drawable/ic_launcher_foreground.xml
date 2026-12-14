@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon adaptif PENA: sabuk pinggang dengan gelombang sinyal, area aman 66dp di tengah. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- sabuk: batang melintang dengan lengkung di ujung -->
+    <path
+        android:fillColor="#F2F2F2"
+        android:pathData="M30,58 C30,54 33,51 37,51 L71,51 C75,51 78,54 78,58 L78,63 C78,67 75,70 71,70 L37,70 C33,70 30,67 30,63 Z" />
+
+    <!-- gesper -->
+    <path
+        android:fillColor="#0E1116"
+        android:pathData="M49,54 L59,54 L59,67 L49,67 Z" />
+    <path
+        android:fillColor="#F2A63B"
+        android:pathData="M51.5,56.5 L56.5,56.5 L56.5,64.5 L51.5,64.5 Z" />
+
+    <!-- gelombang sinyal naik -->
+    <path
+        android:strokeColor="#F2A63B"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M42,44 C46,40 50,40 54,44" />
+    <path
+        android:strokeColor="#F2A63B"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M37,38 C45,30 63,30 71,38" />
+</vector>
