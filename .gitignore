@@ -1,0 +1,28 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+android/captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Arduino / firmware
+firmware/build/
+*.bin
+*.elf
+*.map
+
+# Sistem
+.DS_Store
+Thumbs.db
+*.swp
+*~
