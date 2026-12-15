@@ -1,0 +1,51 @@
+% Gabungan semua berkas tugas, satu cover pakem ITS, siap cetak.
+% Bagian isi memakai halaman 3 ke atas: sampul dan daftar isi tiap dokumen
+% dilewati karena gabungan ini sudah punya sampul dan daftar isi sendiri.
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{array}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+
+\newcommand{\matkul}{Teknologi IoT}
+\newcommand{\dosen}{Fitri Adi Iskandarianto, S.T., M.T.\\[8pt]\hspace*{1.5em}Akhmad Ibnu Hija, S.T., M.T.}
+\newcommand{\judultugas}{PENA Lansia: Sistem Peringatan Dini Jatuh Berbasis ESP32 dengan Konfirmasi Mandiri dari Aplikasi Keluarga}
+\newcommand{\tahun}{2026}
+
+\begin{document}
+\input{cover.tex}
+
+% ---------------- daftar isi gabungan ----------------
+\begin{center}
+{\Large\bfseries Daftar Isi Gabungan}
+\end{center}
+\vspace{10pt}
+
+\begin{tabular}{@{}p{1.9cm}p{8.4cm}>{\raggedleft\arraybackslash}p{1.7cm}@{}}
+\toprule
+\textbf{Bagian} & \textbf{Isi} & \textbf{Halaman} \\
+\midrule
+1 & Laporan 1: Arsitektur Sistem & 3 \\
+2 & Laporan 2: Perangkat Keras & 8 \\
+3 & Laporan 3: Program & 12 \\
+4 & Laporan 4: Antarmuka dan Pengujian & 17 \\
+5 & Dokumen Desain & 24 \\
+6 & Slide Presentasi (cetak 16:9 diperkecil) & 35 \\
+\bottomrule
+\end{tabular}
+
+\vspace{12pt}
+Total 42 halaman A4, termasuk sampul dan daftar isi ini.
+\newpage
+
+\includepdf[pages=3-,pagecommand={}]{../2042241115_Abdurrauf_Laporan1_Arsitektur.pdf}
+\includepdf[pages=3-,pagecommand={}]{../2042241115_Abdurrauf_Laporan2_Perangkat.pdf}
+\includepdf[pages=3-,pagecommand={}]{../2042241115_Abdurrauf_Laporan3_Program.pdf}
+\includepdf[pages=3-,pagecommand={}]{../2042241115_Abdurrauf_Laporan4_Antarmuka.pdf}
+\includepdf[pages=3-,pagecommand={}]{../_design/2042241115_Abdurrauf_Desain.pdf}
+\includepdf[pages=1-,scale=0.9,pagecommand={}]{../2042241115_Abdurrauf_PPT.pdf}
+\end{document}
